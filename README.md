@@ -1,44 +1,31 @@
-# HALLOO
+# halloo
 
-Random one-on-one video chat. Press Start, meet a stranger, press Next to meet another. No sign-up, 18+.
+no account, no app download. open the site, pick a topic, say halloo to a stranger.
 
-**Aza Ashraful — Founder & Developer**
+i missed random conversations on the internet, so i built this. you pick what you want to talk about — coding, ai, gaming, business, just fun — and it matches you with someone who picked the same thing. camera on, talk, hit next when you're done.
 
-## Features
+**live:** https://halloo-anonta.vercel.app
 
-- Topic auto-matching: pick Coding, AI, Crypto & Investing, Just fun, New friends, or Relationship and get matched with someone here for the same thing (cross-topic fallback after 10s so nobody waits forever)
-- Optional shared-interest matching inside your topic
-- Peer-to-peer WebRTC video + voice (1280×720 ideal, echo cancellation, noise suppression)
-- Text chat beside the video over a WebRTC data channel
-- Next (or Esc), Stop, Mic/Cam toggles, Report-and-skip
-- Real online count in the header
-- Safety: 18+ rules gate, report reasons, automatic 24h ban after 3 reports, last-skipped stranger is not rematched immediately
-- Zero dependencies: one Node.js server serves the site, matchmaking, and WebRTC signalling. Media and chat never touch the server.
+## how it works
 
-## Run
+- pick a topic, press start, get matched with a stranger
+- video and voice go peer to peer, they never pass through the server
+- text chat next to the video if you don't feel like talking
+- next / stop / mic / cam controls, esc also skips
+- 18+ only. report button on every call, repeat offenders get banned
 
-```bash
-node server.js        # http://localhost:3000
-PORT=8080 node server.js
-```
+no sign up, no tracking, nothing to install.
 
-Camera/mic require HTTPS in production (localhost works without it). Put it behind any HTTPS host or reverse proxy to go live. For users behind strict NATs, add a TURN server to the `iceServers` list in `public/app.js`.
-
-## Test
+## run it yourself
 
 ```bash
-node test/smoke.js
+node server.js
 ```
 
-Simulates two clients matching by shared interest, relaying WebRTC signals, reporting, and leaving.
+then open http://localhost:3000 in two tabs and try matching with yourself. camera needs https in production, localhost is fine without it.
 
-## Structure
+tests: `node test/smoke.js`
 
-- `server.js` — static files + `/api/match`, `/api/signal`, `/api/report`, `/api/leave`, `/api/stats`
-- `public/index.html` — home, room, rules, about
-- `public/style.css` — neo-brutalist design system (off-white, ink, one green accent, hard shadows)
-- `public/app.js` — matchmaking loop, WebRTC, chat, controls
+---
 
-Domain: halloo.com / halloo.io / halloo.live were available on 2026-12-13 (Porkbun: .com $11.81/yr, .io $28.12 first year, .live $2.57 first year). Not yet purchased.
-
-Live: https://halloo-anonta.vercel.app (Vercel production, deployed 2026-12-13). Matchmaking state is in-memory per function instance — fine for beta traffic; move to Redis/Durable Objects before scaling.
+built by **Aza Ashraful** · Founder & Developer

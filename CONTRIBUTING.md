@@ -44,7 +44,6 @@ fallback after ~10s so nobody waits forever. Last-skipped peer is avoided.
   the GitHub repo to the Vercel project for auto-deploy on push.
 - Framework preset must stay "Other"/null. If Vercel detects "node" framework
   from package.json, the site 500s. package.json must not gain a `main` field.
-- halloo.com was available at Porkbun ($11.81/yr) on 2026-12-13, not purchased.
 
 ## Design
 Warm paper #F6F4EE, ink #0E0E0C, one green accent #22C55E. Bricolage Grotesque
