@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HALLOO — talk to strangers, face to face</title>
+<meta name="description" content="Random one-on-one video chat in your browser. Press Start, meet a stranger, press Next to meet another. No account, no app. 18+.">
+<meta name="theme-color" content="#F6F4EE">
+<meta property="og:title" content="HALLOO — talk to strangers, face to face">
+<meta property="og:description" content="Omegle is gone. This is the next best thing: random video chat, peer to peer, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-view="home">
+<canvas id="dots" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#chat" data-tab="chat" aria-label="HALLOO home">
+    <span class="wordmark">hall<span class="o">o</span><span class="o">o</span></span>
+  </a>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <a href="#chat" data-tab="chat" class="on">Chat</a>
+    <a href="#rules" data-tab="rules">Rules</a>
+    <a href="#about" data-tab="about">About</a>
+  </nav>
+  <div class="live" title="People on the site right now"><i></i><span id="liveTxt">Live</span></div>
+</header>
+
+<main>
+  <section id="tab-chat" class="tab on">
+    <div id="home" class="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Random video chat · 1 on 1 · no sign-up</p>
+          <h1>Talk to strangers,<br><span class="hl">face to face.<svg class="squiggle" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 40 3, 80 11, 120 6 S 190 4, 217 7" fill="none" stroke-linecap="round"/></svg></span></h1>
+          <p class="lede">Say halloo to someone, somewhere — press Start and they pop up on camera. Good chat? Stay. Not your vibe? Hit Next and they are gone. That is the whole thing.</p>
+          <form id="startForm" class="start" autocomplete="off">
+            <div class="field"><span class="lab">What are you here for?</span>
+              <div class="topics" id="topics" role="radiogroup" aria-label="Choose a topic">
+                <button type="button" class="topic" data-topic="coding" role="radio" aria-checked="false">💻 Coding</button>
+                <button type="button" class="topic" data-topic="ai" role="radio" aria-checked="false">🤖 AI</button>
+                <button type="button" class="topic" data-topic="crypto" role="radio" aria-checked="false">📈 Crypto &amp; Investing</button>
+                <button type="button" class="topic on" data-topic="fun" role="radio" aria-checked="true">🎉 Just fun</button>
+                <button type="button" class="topic" data-topic="friends" role="radio" aria-checked="false">👋 New friends</button>
+                <button type="button" class="topic" data-topic="relationship" role="radio" aria-checked="false">💬 Relationship</button>
+                <button type="button" class="topic" data-topic="english" role="radio" aria-checked="false">🗣️ English practice</button>
+                <button type="button" class="topic" data-topic="gaming" role="radio" aria-checked="false">🎮 Gaming</button>
+                <button type="button" class="topic" data-topic="business" role="radio" aria-checked="false">💼 Business</button>
+                <button type="button" class="topic" data-topic="study" role="radio" aria-checked="false">📚 Study partner</button>
+              </div>
+              <small>We auto-match you with someone here for the same thing. Coding with coders, AI with AI people — you get it.</small>
+            </div>
+            <label class="field"><span class="lab">Interests <em>— optional, but it helps</em></span>
+              <input id="interests" placeholder="music, football, coding…" maxlength="80">
+              <small>We will try to find someone into the same stuff. Nobody around? You get a random stranger instead of a waiting room.</small>
+            </label>
+            <div class="checks">
+              <label class="chk"><input type="checkbox" id="age"><span class="box" aria-hidden="true"></span><span>I am 18 or older.</span></label>
+              <label class="chk"><input type="checkbox" id="agree"><span class="box" aria-hidden="true"></span><span>I agree to the <a href="#rules" data-tab="rules">rules</a> — no nudity, no harassment, no minors.</span></label>
+            </div>
+            <div class="cta-row">
+              <button id="startBtn" class="btn primary big" type="submit" disabled><span>Start video chat</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <span class="handnote" aria-hidden="true">no account, promise
+                <svg viewBox="0 0 60 34" fill="none" aria-hidden="true"><path d="M54 4 C 40 22, 22 28, 6 27 M6 27 l9-6 M6 27 l10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <p class="hint" id="startHint">Tick both boxes to start. Your browser will ask for camera and mic — video goes peer to peer, never through our server.</p>
+          </form>
+        </div>
+
+        <div class="preview" aria-hidden="true">
+          <div class="pv them">
+            <div class="pv-scan"></div>
+            <svg class="pv-person" viewBox="0 0 120 150"><circle cx="60" cy="52" r="24"/><path d="M14 150c4-36 24-54 46-54s42 18 46 54z"/></svg>
+            <span class="pv-tag">Stranger</span>
+            <span class="pv-chip chip-country">somewhere on Earth</span>
+            <span class="pv-status"><i></i><b id="pvStatus">Looking for someone…</b></span>
+          </div>
+          <div class="pv you">
+            <svg class="pv-person" viewBox="0 0 120 150"><circle cx="60" cy="52" r="24"/><path d="M14 150c4-36 24-54 46-54s42 18 46 54z"/></svg>
+            <span class="pv-tag">You</span>
+            <span class="pv-chip chip-like">you both like music</span>
+          </div>
+          <div class="pv-next"><span>Next</span><kbd>Esc</kbd></div>
+          <div class="sticker" aria-hidden="true">18+ only</div>
+        </div>
+      </div>
+
+      <div class="how">
+        <div><b>01</b><h3>Start</h3><p>Two ticks, camera on. Your video goes straight to the stranger — peer to peer, nothing stored.</p></div>
+        <div><b>02</b><h3>Talk</h3><p>Video, voice, and a little text box for when the mic is awkward. Mute or hide your camera any time.</p></div>
+        <div><b>03</b><h3>Next</h3><p>One tap, or the Esc key, and they are gone. Someone breaks the rules? Report them and they are skipped — three reports and they are banned.</p></div>
+      </div>
+    </div>
+
+    <div id="room" class="room" hidden>
+      <div class="stage">
+        <div class="vid them">
+          <video id="remote" autoplay playsinline></video>
+          <div class="ov" id="ov"><div class="spin" aria-hidden="true"><i></i><i></i></div><p id="ovTxt">Looking for someone…</p><small id="ovSub">Finding you a stranger from somewhere in the world.</small></div>
+          <span class="tag">Stranger</span><span class="shared" id="shared" hidden></span>
+        </div>
+        <div class="vid me">
+          <video id="local" autoplay playsinline muted></video>
+          <span class="tag">You</span>
+          <div class="ov off" id="camOff" hidden><p>Camera off</p><small>They can still hear you.</small></div>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="status"><i id="dot"></i><span id="status">Looking for someone…</span></div>
+        <div class="log" id="log"><p class="sys">You are on HALLOO. Be kind. Esc skips.</p></div>
+        <form id="msgForm" class="msg" autocomplete="off">
+          <input id="msg" placeholder="Type a message…" maxlength="500" disabled aria-label="Message">
+          <button class="btn" id="sendBtn" disabled>Send</button>
+        </form>
+        <div class="ctrls">
+          <button class="btn primary" id="nextBtn">Next <kbd>Esc</kbd></button>
+          <button class="btn" id="stopBtn">Stop</button>
+          <button class="btn" id="micBtn" aria-pressed="true">Mic on</button>
+          <button class="btn" id="camBtn" aria-pressed="true">Cam on</button>
+          <button class="btn warn" id="reportBtn" disabled>Report</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-rules" class="tab page">
+    <p class="eyebrow">Rules</p>
+    <h2>Six rules.<br>Break them and you are out.</h2>
+    <ol class="rules">
+      <li><b>18+ only.</b> Under 18? Leave now. Anyone who looks underage gets reported.</li>
+      <li><b>No nudity or sexual content.</b> Not on camera, not in the chat. Ever.</li>
+      <li><b>No harassment, hate or threats.</b> Do not like someone? That is what Next is for.</li>
+      <li><b>No spam or selling.</b> No scam links, no bots, no ads.</li>
+      <li><b>Do not record people</b> without permission, and never share someone's face anywhere.</li>
+      <li><b>Protect yourself.</b> Never share your address, passwords, or bank details with a stranger.</li>
+    </ol>
+    <p class="hint">Report someone and they are skipped instantly. Three reports and their connection is banned for 24 hours — automatically, no appeals queue.</p>
+  </section>
+
+  <section id="tab-about" class="tab page">
+    <p class="eyebrow">About</p>
+    <h2>Omegle closed.<br>So we built the next one.</h2>
+    <div class="grid2">
+      <div class="card"><h3>Peer to peer</h3><p>Video and voice travel directly between your browser and the stranger's over WebRTC. We never see it, and there is nothing to store.</p></div>
+      <div class="card"><h3>No account</h3><p>No email, no phone number, no profile to build. Each visit gets a throwaway session that dies when you close the tab.</p></div>
+      <div class="card"><h3>Interests</h3><p>Type a few words and we look for someone who typed the same. Nobody matching? Random stranger, no waiting room.</p></div>
+      <div class="card"><h3>Reports that bite</h3><p>Reports are counted on the server. Three strikes and the offender is banned for a day. Simple, and it works.</p></div>
+    </div>
+    <p class="credit">Built by <b>Aza Ashraful</b> · Founder &amp; Developer</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="foot-brand wordmark">hall<span class="o">o</span><span class="o">o</span></span>
+  <span>Random 1:1 video chat · 18+</span>
+  <span>Aza Ashraful · Founder &amp; Developer</span>
+  <a href="#rules" data-tab="rules">Rules</a>
+</footer>
+
+<dialog id="repDlg" class="card">
+  <form method="dialog" id="repForm">
+    <h3>Report this stranger</h3>
+    <p class="hint">They will be skipped right away. Three reports bans them for 24 hours.</p>
+    <div class="reasons">
+      <label><input type="radio" name="r" value="nudity" checked> Nudity or sexual content</label>
+      <label><input type="radio" name="r" value="harassment"> Harassment or hate</label>
+      <label><input type="radio" name="r" value="minor"> Looks under 18</label>
+      <label><input type="radio" name="r" value="spam"> Spam or scam</label>
+      <label><input type="radio" name="r" value="violence"> Violence or threats</label>
+      <label><input type="radio" name="r" value="other"> Something else</label>
+    </div>
+    <div class="row"><button class="btn" value="cancel">Cancel</button><button class="btn warn" value="send">Report and skip</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "halloo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HALLOO \u2014 random one-on-one video chat with topic auto-matching",
+  "author": "Aza Ashraful",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smoke.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
